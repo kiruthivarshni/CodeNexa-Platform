@@ -1,0 +1,5 @@
+codenexa-backend/target/
+codenexa-backend/src/main/resources/application-dev.properties
+.idea/
+*.iml
+.vscode/

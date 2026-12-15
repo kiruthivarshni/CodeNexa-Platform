@@ -1,0 +1,71 @@
+const EYE_ICONS = `
+  <svg class="icon-eye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+       stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+  </svg>
+  <svg class="icon-eye-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+       stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+    <line x1="1" y1="1" x2="23" y2="23"/>
+  </svg>`;
+
+export const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+// 8-72 characters, at least one letter and one number (same rule as the backend).
+export const isValidPassword = (value) => /^(?=.*[A-Za-z])(?=.*\d).{8,72}$/.test(value);
+
+// Adds a show/hide eye button inside every <div class="password-field">.
+export function setupPasswordToggles() {
+  document.querySelectorAll(".password-field").forEach((field) => {
+    const input = field.querySelector("input");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "password-toggle";
+    button.setAttribute("aria-label", "Show password");
+    button.setAttribute("aria-pressed", "false");
+    button.innerHTML = EYE_ICONS;
+
+    button.addEventListener("click", () => {
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      button.setAttribute("aria-pressed", String(show));
+      button.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    });
+    field.appendChild(button);
+  });
+}
+
+// type: "error" | "success" | "info". textContent keeps user-supplied text safe.
+export function showBanner(form, message, type = "error") {
+  const banner = form.querySelector("[data-banner]");
+  banner.textContent = message;
+  banner.className = `alert alert-${type}`;
+  banner.hidden = false;
+}
+
+export function showFieldErrors(form, errors) {
+  Object.entries(errors).forEach(([field, message]) => {
+    const slot = form.querySelector(`[data-error-for="${field}"]`);
+    const input = form.querySelector(`[name="${field}"]`);
+    if (slot) slot.textContent = message;
+    if (input) input.setAttribute("aria-invalid", "true");
+  });
+}
+
+export function clearErrors(form) {
+  const banner = form.querySelector("[data-banner]");
+  banner.hidden = true;
+  banner.textContent = "";
+  form.querySelectorAll("[data-error-for]").forEach((slot) => (slot.textContent = ""));
+  form.querySelectorAll("[aria-invalid]").forEach((input) => input.removeAttribute("aria-invalid"));
+}
+
+export function setLoading(button, isLoading, loadingText) {
+  if (isLoading) {
+    button.dataset.label = button.textContent;
+    button.textContent = loadingText;
+  } else {
+    button.textContent = button.dataset.label;
+  }
+  button.disabled = isLoading;
+}

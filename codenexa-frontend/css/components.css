@@ -1,0 +1,74 @@
+/* Brand: logo on the left, name on the right */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.brand img { display: block; border-radius: 10px; }
+
+/* Forms */
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; margin-bottom: 6px; font-size: 0.9rem; font-weight: 600; }
+
+.form-group input {
+  width: 100%;
+  padding: 11px 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+}
+.form-group input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(91, 140, 255, 0.25); }
+.form-group input[aria-invalid="true"] { border-color: var(--danger); }
+
+.password-field { position: relative; }
+.password-field input { padding-right: 46px; }
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  display: flex;
+  padding: 6px;
+  color: var(--text-muted);
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.password-toggle:hover { color: var(--text); }
+.password-toggle .icon-eye-off { display: none; }
+.password-toggle[aria-pressed="true"] .icon-eye { display: none; }
+.password-toggle[aria-pressed="true"] .icon-eye-off { display: block; }
+
+.field-error { min-height: 1.1em; margin: 4px 0 0; font-size: 0.82rem; color: var(--danger); }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 11px 18px;
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.btn:disabled { opacity: 0.65; cursor: not-allowed; }
+.btn-primary { width: 100%; color: #fff; background: var(--primary); }
+.btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+.btn-secondary { color: var(--text); background: transparent; border-color: var(--border); }
+.btn-secondary:hover { background: var(--surface-2); }
+
+/* Messages */
+.alert { margin-bottom: 16px; padding: 10px 14px; font-size: 0.9rem; border-radius: 10px; border: 1px solid; }
+.alert-error { color: var(--danger); background: rgba(255, 123, 136, 0.1); border-color: rgba(255, 123, 136, 0.4); }
+.alert-success { color: var(--success); background: rgba(61, 220, 151, 0.1); border-color: rgba(61, 220, 151, 0.4); }
+.alert-info { color: var(--primary-hover); background: rgba(91, 140, 255, 0.1); border-color: rgba(91, 140, 255, 0.4); }
+
+.card { padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }

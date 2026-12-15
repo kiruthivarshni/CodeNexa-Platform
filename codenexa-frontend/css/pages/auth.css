@@ -1,0 +1,4 @@
+.auth-card .brand { justify-content: center; margin-bottom: 24px; }
+.auth-subtitle { margin: 0 0 24px; color: var(--text-muted); }
+.auth-card h1, .auth-card .auth-subtitle { text-align: center; }
+.auth-footer { margin: 20px 0 0; text-align: center; color: var(--text-muted); font-size: 0.92rem; }

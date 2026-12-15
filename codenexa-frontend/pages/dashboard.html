@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | CodeNexa</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages/dashboard.css">
+</head>
+<!-- hidden until the login check finishes, so nothing flashes for logged-out visitors -->
+<body hidden>
+  <header class="app-header">
+    <div data-brand class="brand"></div>
+    <div class="app-header-right">
+      <span id="header-user" class="app-user"></span>
+      <button id="logout-btn" class="btn btn-secondary" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="card">
+      <h1>Welcome, <span id="welcome-name"></span></h1>
+      <p>You are signed in as <strong id="user-email"></strong>.</p>
+      <p class="muted">The full dashboard (sidebar, Profile, Settings) is built in the next phase.</p>
+    </section>
+  </main>
+
+  <script type="module" src="../js/pages/dashboard.js"></script>
+</body>
+</html>
