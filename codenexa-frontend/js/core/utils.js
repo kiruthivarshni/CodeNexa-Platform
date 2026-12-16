@@ -69,3 +69,27 @@ export function setLoading(button, isLoading, loadingText) {
   }
   button.disabled = isLoading;
 }
+
+
+// Small pop-up message in the corner. type: "success" | "error"
+export function showToast(message, type = "success") {
+  let container = document.querySelector(".toast-container");
+  if (!container) {
+    container = document.createElement("div");
+    container.className = "toast-container";
+    container.setAttribute("role", "status");
+    document.body.append(container);
+  }
+  const toast = document.createElement("div");
+  toast.className = `toast toast-${type}`;
+  toast.textContent = message;
+  container.append(toast);
+  setTimeout(() => toast.remove(), 4000);
+}
+
+// "2026-12-16T10:15:30.123456" -> "December 16, 2026"
+export function formatDate(value) {
+  const date = new Date(String(value ?? "").slice(0, 23));
+  if (Number.isNaN(date.getTime())) return "-";
+  return date.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+}

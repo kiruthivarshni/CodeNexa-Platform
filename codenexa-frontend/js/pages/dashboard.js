@@ -1,28 +1,29 @@
 import { getCurrentUser } from "../api/authApi.js";
-import { logout, requireAuth } from "../core/authGuard.js";
-import { renderBrand } from "../core/brand.js";
-import { getUser } from "../core/session.js";
+import { requireAuth } from "../core/authGuard.js";
+import { renderShell, updateShellUser } from "../core/layout.js";
+import { getUser, updateStoredUser } from "../core/session.js";
 
-if (requireAuth()) {
-  renderBrand();
-  document.getElementById("logout-btn").addEventListener("click", logout);
-  init();
-}
+if (requireAuth()) init();
 
 async function init() {
-  let user = getUser();
+  renderShell({ active: null, title: "Dashboard" });
+  fillWelcome(getUser());
+  document.body.hidden = false;
+
   try {
     // Asks the backend, which re-validates the token on its side.
-    user = await getCurrentUser();
+    const user = await getCurrentUser();
+    updateStoredUser(user);
+    updateShellUser(user);
+    fillWelcome(user);
   } catch (error) {
-    // A 401 already redirected to Login. For other errors (e.g. server down), show cached info.
+    // A 401 already redirected to Login; other errors (server down) keep the cached info.
     console.warn(error.message);
   }
+}
 
-  if (user) {
-    document.getElementById("welcome-name").textContent = user.name;
-    document.getElementById("user-email").textContent = user.email;
-    document.getElementById("header-user").textContent = user.name;
-  }
-  document.body.hidden = false;
+function fillWelcome(user) {
+  if (!user) return;
+  document.getElementById("welcome-name").textContent = user.name;
+  document.getElementById("user-email").textContent = user.email;
 }

@@ -39,3 +39,9 @@ export function isLoggedIn() {
   const token = getToken();
   return Boolean(token) && !isExpired(token);
 }
+
+
+// Keeps the stored copy of the user in sync after the profile changes.
+export function updateStoredUser(user) {
+  sessionStorage.setItem(USER_KEY, JSON.stringify(user));
+}

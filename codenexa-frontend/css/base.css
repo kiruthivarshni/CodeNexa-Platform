@@ -32,3 +32,18 @@ a:hover { text-decoration: underline; }
 
 /* makes the "hidden" attribute always win, even on flex elements */
 [hidden] { display: none !important; }
+
+
+/* ---------- Light theme (applied when <html data-theme="light">) ---------- */
+:root[data-theme="light"] {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #eef1f8;
+  --border: #d5dbea;
+  --text: #1b2238;
+  --text-muted: #5b6788;
+  --primary: #3b6df0;
+  --primary-hover: #2f5bd0;
+  --danger: #d93a4c;
+  --success: #12a36a;
+}

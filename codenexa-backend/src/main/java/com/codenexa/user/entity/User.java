@@ -57,4 +57,12 @@ public class User {
     public Instant getCreatedAt() {
         return createdAt;
     }
+
+    public void changeName(String name) {
+        this.name = name;
+    }
+
+    public void changePasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
 }

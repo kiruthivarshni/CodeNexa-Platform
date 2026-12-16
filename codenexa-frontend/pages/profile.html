@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | CodeNexa</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages/profile.css">
+</head>
+<body hidden>
+  <main id="page-content" class="page-content">
+    <div class="stack">
+
+      <section class="card">
+        <h2 class="card-title">Profile details</h2>
+        <form id="profile-form" novalidate>
+          <div data-banner class="alert" role="alert" hidden></div>
+
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input id="name" name="name" type="text" maxlength="100" autocomplete="name" required>
+            <p class="field-error" data-error-for="name"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input id="email" type="email" disabled>
+            <p class="hint">Your email is your login and cannot be changed.</p>
+          </div>
+
+          <div class="form-group">
+            <p class="label-text">Member since</p>
+            <p id="member-since" class="static-value">-</p>
+          </div>
+
+          <button id="profile-submit" class="btn btn-primary btn-auto" type="submit">Save Changes</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Change password</h2>
+        <form id="password-form" novalidate>
+          <div data-banner class="alert" role="alert" hidden></div>
+
+          <div class="form-group">
+            <label for="currentPassword">Current Password</label>
+            <div class="password-field">
+              <input id="currentPassword" name="currentPassword" type="password" autocomplete="current-password" required>
+            </div>
+            <p class="field-error" data-error-for="currentPassword"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="newPassword">New Password</label>
+            <div class="password-field">
+              <input id="newPassword" name="newPassword" type="password" autocomplete="new-password" required>
+            </div>
+            <p class="field-error" data-error-for="newPassword"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm New Password</label>
+            <div class="password-field">
+              <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required>
+            </div>
+            <p class="field-error" data-error-for="confirmPassword"></p>
+          </div>
+
+          <button id="password-submit" class="btn btn-primary btn-auto" type="submit">Update Password</button>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <script type="module" src="../js/pages/profile.js"></script>
+</body>
+</html>
