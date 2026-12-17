@@ -9,6 +9,14 @@ export const CONFIG = {
   ROUTES: {
     LOGIN: "login.html",
     REGISTER: "register.html",
-    DASHBOARD: "dashboard.html",
+    DASHBOARD: "project-hub.html", // where users land after login: the Project Hub
+  },
+  // Must match codenexa.upload.* in the backend. The server enforces them; these give early feedback.
+  UPLOAD: {
+    MAX_FILE_BYTES: 2 * 1024 * 1024,
+    MAX_UPLOAD_BYTES: 50 * 1024 * 1024,
+    MAX_FILES: 2000,
+    ALLOWED_EXTENSIONS: ["java", "kt", "xml", "properties", "yml", "yaml", "json", "sql", "md", "txt", "gradle", "html", "css", "js", "ts", "py"],
+    IGNORED_FOLDERS: [".git", "target", "node_modules", ".idea", ".vscode", "__macosx"],
   },
 };

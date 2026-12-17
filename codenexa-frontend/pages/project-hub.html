@@ -7,14 +7,59 @@
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages/hub.css">
 </head>
-<body hidden data-page="project-hub" data-title="Project Hub">
+<body hidden>
   <main id="page-content" class="page-content">
-    <section class="card">
-      <h2>Coming soon</h2>
-      <p class="muted">Create projects, upload source code and manage versions here.</p>
+    <div class="toolbar">
+      <input id="search" class="search-input" type="search" placeholder="Search projects..." aria-label="Search projects">
+      <button id="new-project-btn" class="btn btn-primary btn-auto" type="button">+ New Project</button>
+    </div>
+
+    <div data-banner class="alert" role="alert" hidden></div>
+    <p id="loading" class="muted">Loading projects...</p>
+    <section id="project-grid" class="project-grid" hidden></section>
+    <p id="no-match" class="muted" hidden>No projects match your search.</p>
+
+    <section id="empty-state" class="empty-state" hidden>
+      <h2>No projects yet</h2>
+      <p class="muted">Create your first project and upload its source code.</p>
+      <button id="empty-new-btn" class="btn btn-primary btn-auto" type="button">Create Project</button>
     </section>
   </main>
-  <script type="module" src="../js/pages/placeholder.js"></script>
+
+  <dialog id="new-project-dialog" class="modal">
+    <form id="new-project-form" class="modal-body" novalidate>
+      <h2>New Project</h2>
+      <div data-banner class="alert" role="alert" hidden></div>
+
+      <div class="form-group">
+        <label for="project-name">Project Name</label>
+        <input id="project-name" name="name" type="text" maxlength="100" required>
+        <p class="field-error" data-error-for="name"></p>
+      </div>
+
+      <div class="form-group">
+        <label for="project-description">Description (optional)</label>
+        <textarea id="project-description" name="description" maxlength="1000"></textarea>
+        <p class="field-error" data-error-for="description"></p>
+      </div>
+
+      <div class="form-group">
+        <p class="label-text">Source code</p>
+        <div id="new-project-picker"></div>
+        <p class="field-error" data-error-for="files"></p>
+      </div>
+
+      <div id="new-project-progress" class="progress" hidden><div class="progress-bar"></div></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close>Cancel</button>
+        <button id="new-project-submit" type="submit" class="btn btn-primary btn-auto">Create Project</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="../js/pages/projectHub.js"></script>
 </body>
 </html>

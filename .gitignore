@@ -3,3 +3,4 @@ codenexa-backend/src/main/resources/application-dev.properties
 .idea/
 *.iml
 .vscode/
+analysis-config/eslint/node_modules/

@@ -93,3 +93,53 @@ export function formatDate(value) {
   if (Number.isNaN(date.getTime())) return "-";
   return date.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
 }
+
+
+// ---------- Project Hub helpers ----------
+
+// Creates an element. Text goes in through textContent, so user data can never inject HTML.
+export function el(tag, className = "", text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+export const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
+
+export function formatBytes(bytes) {
+  if (!Number.isFinite(bytes) || bytes <= 0) return "0 B";
+  const units = ["B", "KB", "MB", "GB"];
+  const index = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+  const value = bytes / Math.pow(1024, index);
+  return `${index === 0 ? value : value.toFixed(value >= 10 ? 0 : 1)} ${units[index]}`;
+}
+
+export function formatDateTime(value) {
+  const date = new Date(String(value ?? "").slice(0, 23));
+  if (Number.isNaN(date.getTime())) return "-";
+  return date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+}
+
+// A message that survives a page change (shown once as a toast on the next page).
+const FLASH_KEY = "codenexa.flash";
+
+export function setFlash(message, type = "success") {
+  sessionStorage.setItem(FLASH_KEY, JSON.stringify({ message, type }));
+}
+
+export function showPendingFlash() {
+  try {
+    const flash = JSON.parse(sessionStorage.getItem(FLASH_KEY));
+    sessionStorage.removeItem(FLASH_KEY);
+    if (flash) showToast(flash.message, flash.type);
+  } catch {
+    sessionStorage.removeItem(FLASH_KEY);
+  }
+}
+
+export function skippedNote(count) {
+  return count > 0
+    ? ` ${plural(count, "file")} skipped (unsupported type, over 2 MB, or inside ignored folders).`
+    : "";
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Details | CodeNexa</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages/hub.css">
+</head>
+<body hidden>
+  <main id="page-content" class="page-content">
+    <a class="back-link" href="project-hub.html">&larr; All projects</a>
+    <div id="details-error" class="alert alert-error" role="alert" hidden></div>
+
+    <div id="details-content" class="page-stack" hidden>
+      <section class="card">
+        <div class="details-header">
+          <div>
+            <h2 id="project-name" class="project-title"></h2>
+            <p id="project-description" class="muted"></p>
+            <p id="project-meta" class="hint"></p>
+          </div>
+          <div class="details-actions">
+            <button id="upload-version-btn" class="btn btn-primary btn-auto" type="button">Upload New Version</button>
+            <button id="edit-btn" class="btn btn-secondary" type="button">Edit</button>
+            <button id="delete-btn" class="btn btn-danger" type="button">Delete</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Version history</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Version</th><th>Uploaded</th><th>Note</th><th>Files</th><th>Size</th><th></th></tr>
+            </thead>
+            <tbody id="versions-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="edit-dialog" class="modal">
+    <form id="edit-form" class="modal-body" novalidate>
+      <h2>Edit Project</h2>
+      <div data-banner class="alert" role="alert" hidden></div>
+
+      <div class="form-group">
+        <label for="edit-name">Project Name</label>
+        <input id="edit-name" name="name" type="text" maxlength="100" required>
+        <p class="field-error" data-error-for="name"></p>
+      </div>
+      <div class="form-group">
+        <label for="edit-description">Description (optional)</label>
+        <textarea id="edit-description" name="description" maxlength="1000"></textarea>
+        <p class="field-error" data-error-for="description"></p>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close>Cancel</button>
+        <button id="edit-submit" type="submit" class="btn btn-primary btn-auto">Save Changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="version-dialog" class="modal">
+    <form id="version-form" class="modal-body" novalidate>
+      <h2>Upload New Version</h2>
+      <p class="muted">Upload the complete updated project. This creates a new version; earlier versions are kept.</p>
+      <div data-banner class="alert" role="alert" hidden></div>
+
+      <div class="form-group">
+        <label for="version-note">What changed? (optional)</label>
+        <input id="version-note" name="note" type="text" maxlength="500">
+        <p class="field-error" data-error-for="note"></p>
+      </div>
+
+      <div class="form-group">
+        <p class="label-text">Source code</p>
+        <div id="version-picker"></div>
+        <p class="field-error" data-error-for="files"></p>
+      </div>
+
+      <div id="version-progress" class="progress" hidden><div class="progress-bar"></div></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close>Cancel</button>
+        <button id="version-submit" type="submit" class="btn btn-primary btn-auto">Upload Version</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="../js/pages/projectDetails.js"></script>
+</body>
+</html>

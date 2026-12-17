@@ -42,3 +42,39 @@ export async function request(path, { method = "GET", body, auth = true } = {}) 
   }
   return data;
 }
+
+
+// Uploads a FormData (files) and reports progress. The browser sets the multipart Content-Type itself.
+export function upload(path, formData, { method = "POST", onProgress } = {}) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open(method, CONFIG.API_BASE_URL + path);
+    xhr.responseType = "json";
+
+    const token = getToken();
+    if (token) xhr.setRequestHeader("Authorization", `Bearer ${token}`);
+
+    if (onProgress) {
+      xhr.upload.addEventListener("progress", (event) => {
+        if (event.lengthComputable) onProgress(Math.round((event.loaded / event.total) * 100));
+      });
+    }
+
+    xhr.onload = () => {
+      const data = xhr.response;
+      if (xhr.status === 401) {
+        clearSession();
+        window.location.replace(`${CONFIG.ROUTES.LOGIN}?expired=1`);
+        reject(new ApiError(401, "Session expired."));
+      } else if (xhr.status >= 200 && xhr.status < 300) {
+        resolve(data);
+      } else {
+        reject(new ApiError(xhr.status, data?.message || "Upload failed.", data?.fieldErrors || {}));
+      }
+    };
+    xhr.onerror = () =>
+      reject(new ApiError(0, "Upload failed. Check your connection, the file sizes and that the backend is running."));
+
+    xhr.send(formData);
+  });
+}
