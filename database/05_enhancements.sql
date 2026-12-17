@@ -1,0 +1,16 @@
+USE codenexa_db;
+CREATE TABLE IF NOT EXISTS enhancements (
+  id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  run_id BIGINT NOT NULL,
+  version_id BIGINT NOT NULL,
+  file_path VARCHAR(1000) NOT NULL,
+  enhanced MEDIUMTEXT NOT NULL,
+  validation_ok BOOLEAN NOT NULL,
+  validation_note VARCHAR(2000) NOT NULL,
+  status VARCHAR(10) NOT NULL DEFAULT 'PENDING',
+  created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  decided_at DATETIME(6) NULL,
+  CONSTRAINT chk_enh_status CHECK (status IN ('PENDING','ACCEPTED','REJECTED')),
+  CONSTRAINT fk_enh_run FOREIGN KEY (run_id) REFERENCES analysis_runs (id) ON DELETE CASCADE,
+  CONSTRAINT fk_enh_version FOREIGN KEY (version_id) REFERENCES project_versions (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

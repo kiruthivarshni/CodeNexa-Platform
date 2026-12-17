@@ -4,3 +4,14 @@ codenexa-backend/src/main/resources/application-dev.properties
 *.iml
 .vscode/
 analysis-config/eslint/node_modules/
+# Additional local secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+**/node_modules/
+
+# Generated files
+*.log
+/reports/

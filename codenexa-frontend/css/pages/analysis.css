@@ -1,0 +1,34 @@
+.analysis-card { margin-bottom: 16px; min-width: 0; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 12px; }
+.field { display: inline-flex; flex-direction: column; gap: 4px; margin-bottom: 12px; color: var(--text-muted); }
+.toolbar .field { margin-bottom: 0; }
+.field select { padding: 8px 12px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; max-width: 100%; }
+.table-wrap { overflow: auto; max-height: 480px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.data-table th, .data-table td { padding: 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.kpi-grid, .chart-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.chart-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.kpi, .chart { background: var(--surface-2); border-radius: var(--radius); padding: 12px; display: flex; flex-direction: column; }
+.kpi strong { font-size: 1.5rem; }
+.chart svg { width: 100%; }
+.chart polyline { fill: none; stroke: var(--primary); stroke-width: 2; }
+.chart circle { fill: var(--primary); cursor: pointer; }
+.chart text { fill: var(--text-muted); font-size: 10px; }
+.bars { display: grid; grid-template-columns: 110px 1fr; gap: 6px; margin-top: 16px; text-transform: capitalize; }
+.bars meter { width: 100%; }
+.badge { font-weight: 600; }
+.badge.critical, .badge.high { color: var(--danger); }
+.badge.low { color: var(--success); }
+.source pre { max-height: 420px; overflow: auto; background: var(--surface-2); padding: 12px; border-radius: 8px; }
+.line { min-height: 1.5em; }
+.line.marked { background: rgba(255, 123, 136, 0.28); }
+
+.ai-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.compare-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+.code-pane { height: 60vh; overflow: auto; }
+.code-pane .line { min-width: max-content; white-space: pre; }
+.line.add { background: rgba(46, 160, 67, 0.25); }
+.line.mod { background: rgba(210, 153, 34, 0.3); }
+.line.del { background: rgba(248, 81, 73, 0.25); }
+@media (max-width: 900px) { .compare-grid { grid-template-columns: minmax(0, 1fr); } }

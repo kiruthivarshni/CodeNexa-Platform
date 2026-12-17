@@ -1,0 +1,13 @@
+
+# Example configuration - never commit real secrets
+spring.datasource.url=jdbc:mysql://localhost:3306/codenexa_db?sslMode=DISABLED&allowPublicKeyRetrieval=true&serverTimezone=UTC
+spring.datasource.username=codenexa_user
+spring.datasource.password=${DB_PASSWORD:CHANGE_ME}
+
+codenexa.jwt.secret=${JWT_SECRET:BASE64_SECRET_OF_AT_LEAST_32_BYTES}
+
+codenexa.storage.root=E:/CodeNexaStorage
+
+# OpenRouter API key is read from an environment variable
+codenexa.ai.model=openrouter/free
+codenexa.ai.api-key=${OPENROUTER_API_KEY:}
